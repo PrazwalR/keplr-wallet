@@ -175,7 +175,7 @@ export const ConnectLedgerScene: FunctionComponent<{
             return;
           }
 
-          await LedgerUtils.tryAppOpen(transport, propApp);
+          transport = await LedgerUtils.tryAppOpen(transport, propApp);
           app = new CosmosApp(propApp, transport);
 
           const res = await app.getPublicKey(
@@ -263,7 +263,7 @@ export const ConnectLedgerScene: FunctionComponent<{
             }
           }
 
-          await LedgerUtils.tryAppOpen(transport, propApp);
+          transport = await LedgerUtils.tryAppOpen(transport, propApp);
           ethApp = new Eth(transport);
 
           try {
