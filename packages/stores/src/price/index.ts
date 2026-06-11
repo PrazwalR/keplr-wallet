@@ -325,7 +325,15 @@ export class CoinGeckoPriceStore extends ObservableQuery<CoinGeckoSimplePrice> {
   protected override getCacheKey(): string {
     // Because the uri of the coingecko would be changed according to the coin ids and vsCurrencies.
     // Therefore, just using the uri as the cache key is not useful.
-    return makeURL(this.baseURL, this._optionUri);
+    try {
+      return makeURL(this.baseURL, this._optionUri);
+    } catch (e) {
+      // The base url can be invalid (ex. an empty string) if the endpoint is not provided at build time.
+      // The query itself can't succeed in this case, but the cache key shouldn't throw
+      // because it is used while the store is being initialized.
+      console.log("Failed to make URL", this.baseURL, this._optionUri, e);
+      return `${this.baseURL}/${this._optionUri}`;
+    }
   }
 
   getPrice(coinId: string, vsCurrency?: string): number | undefined {
